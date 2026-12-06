@@ -269,7 +269,14 @@ DATA = {
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "entry.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        out = os.path.join(out_dir, "entry.png")
+    elif len(sys.argv) > 1:
+        out = sys.argv[1]
+    else:
+        out = os.path.join(here, "entry.png")
     img = render.render_page(DATA)
     img.save(out, format="PNG")
     with open(out, "rb") as fh:
